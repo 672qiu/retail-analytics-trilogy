@@ -10,19 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 OUT.mkdir(exist_ok=True)
 
+# 在线报告地址：GitHub Pages（发布后二维码与链接均指向此处）
+PAGES = "https://672qiu.github.io/retail-analytics-trilogy"
+
 LINKS = [
     ("01", "电商经营分析看板", "经营分析 · 增长质量",
      "25 个月真实交易销售额 GBP 2,012 万，21.1% 的商品贡献八成营收。分析销售趋势、商品 ABC 与取消订单中的账面冲销。",
      [("GBP 2,012 万", "有效销售额"), ("21.1%", "SKU 贡献八成"), ("GBP 72.9 万", "取消订单金额")],
-     "https://ecom-dash-demo.app.workbuddy.host/?sharecode=V5H7XZRE32"),
+     f"{PAGES}/project1-dashboard.html"),
     ("02", "RFM 用户分层", "用户分层 · 统计验证",
      "5,861 位真实客户八层细分，前 20% 贡献 77.2% 消费。用相关分析、ANOVA 与 Welch t 检验验证分层。",
      [("5,861", "有 ID 客户"), ("77.2%", "前 20% 贡献"), ("η²=0.041", "分层解释力")],
-     "https://rfm-segment.app.workbuddy.host/?sharecode=UP6TVZBUGV"),
+     f"{PAGES}/project2-rfm.html"),
     ("03", "A/B 测试效果评估", "实验设计 · 统计推断",
      "基于真实分层分布设计模拟实验：推荐排序逻辑改动带来 1.74pp 提升，报告给出假设、置信区间与功效复盘。",
      [("+1.74pp", "转化率提升"), ("p=0.0133", "两比例 z 检验"), ("69.7%", "事后功效")],
-     "https://abtest-experiment.app.workbuddy.host/?sharecode=BONRXGWFON"),
+     f"{PAGES}/project3-abtest.html"),
 ]
 
 
@@ -150,4 +153,6 @@ html = ('<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8">'
         '<title>数据分析作品集 · 三个真实数据项目</title><style>' + CSS + '</style></head><body>'
         + body + '</body></html>')
 (OUT / "portfolio-home.html").write_text(html, encoding="utf-8")
-print(f"OK outputs/portfolio-home.html ({len(html)} chars)")
+# GitHub Pages 根路径需要 index.html；内容与主页一致
+(OUT / "index.html").write_text(html, encoding="utf-8")
+print(f"OK outputs/portfolio-home.html + outputs/index.html ({len(html)} chars)")

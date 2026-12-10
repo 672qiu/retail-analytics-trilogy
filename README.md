@@ -4,7 +4,7 @@
 
 > 数据来源：加州大学欧文分校机器学习仓库 Online Retail II，英国注册电商 2010–2011 年真实交易记录。[来源、引用与许可见此](docs/data_source.md)。
 
-[在线报告与项目主页](outputs/portfolio-home.html) · [核心发现概览](#核心结果)
+**在线报告（点击即在浏览器打开研报风页面）：**[项目主页](https://672qiu.github.io/retail-analytics-trilogy/) · [01 经营分析](https://672qiu.github.io/retail-analytics-trilogy/project1-dashboard.html) · [02 RFM 分层](https://672qiu.github.io/retail-analytics-trilogy/project2-rfm.html) · [03 A/B 实验](https://672qiu.github.io/retail-analytics-trilogy/project3-abtest.html) · [核心发现概览](#核心结果)
 
 ---
 
