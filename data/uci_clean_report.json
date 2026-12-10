@@ -1,0 +1,49 @@
+{
+  "source": {
+    "name": "UCI Online Retail II",
+    "doi": "10.24432/C5CG6D",
+    "license": "CC BY 4.0",
+    "citation": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository.",
+    "url": "https://doi.org/10.24432/C5CG6D",
+    "original_file": "data/raw/online_retail_II.xlsx",
+    "sheets": [
+      "Year 2009-2010",
+      "Year 2010-2011"
+    ],
+    "period": [
+      "2009-12-01 07:45",
+      "2011-12-09 12:50"
+    ]
+  },
+  "cleaning": {
+    "raw_rows": 1067371,
+    "sheet_rows_total": 1067371,
+    "drop_price_nonpositive": 6207,
+    "drop_nonproduct": 5713,
+    "drop_bad_type": 0,
+    "drop_missing_core": 0,
+    "cancel_rows_split_out": 18321,
+    "drop_qty_nonpositive": 0,
+    "clean_rows": 1037130,
+    "clean_missing_customer": 234451,
+    "clean_with_customer": 802679,
+    "rules": [
+      "Invoice 以 C 开头的记录为取消订单，从有效交易中拆出，单独分析，不做负金额冲抵",
+      "Quantity <= 0 的非取消记录剔除（非 C 开头的退货或调整，业务含义无法确认）",
+      "Price <= 0 剔除（赠品或调整项，无营收贡献）",
+      "非商品 StockCode（POST/DOT/MANUAL/AMAZONFEE/BANK CHARGES 等服务项）剔除",
+      "CustomerID 缺失行保留在交易级分析，RFM 客户级分析剔除（无法归因到具体客户）",
+      "Revenue = Quantity x Price，币种沿用原数据英镑（GBP）"
+    ]
+  },
+  "after_clean": {
+    "clean_rows": 1037130,
+    "unique_orders": 39565,
+    "unique_customers_with_id": 5861,
+    "countries": 43,
+    "total_revenue_gbp": 20121792.15,
+    "cancel_rows": 18321,
+    "cancel_amount_gbp": 728674.14,
+    "cancel_share_of_gross_pct": 3.49
+  }
+}
