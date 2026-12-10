@@ -589,8 +589,13 @@ def project3():
     return wrap("A/B 测试效果评估 · 数据分析作品 03", body)
 
 
+PAGES = ROOT / "docs"  # GitHub Pages 站点根目录（发布研报风 HTML）
+PAGES.mkdir(exist_ok=True)
+
 for name, fn in [("project1-dashboard.html", project1),
                  ("project2-rfm.html", project2),
                  ("project3-abtest.html", project3)]:
-    (OUT / name).write_text(fn(), encoding="utf-8")
-    print(f"OK outputs/{name}")
+    html = fn()
+    (OUT / name).write_text(html, encoding="utf-8")
+    (PAGES / name).write_text(html, encoding="utf-8")
+    print(f"OK outputs/{name} + docs/{name}")

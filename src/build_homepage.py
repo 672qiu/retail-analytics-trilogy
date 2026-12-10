@@ -152,7 +152,10 @@ html = ('<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>数据分析作品集 · 三个真实数据项目</title><style>' + CSS + '</style></head><body>'
         + body + '</body></html>')
+# 同时写入 outputs/（仓库存档）与 docs/（GitHub Pages 站点根目录）
 (OUT / "portfolio-home.html").write_text(html, encoding="utf-8")
-# GitHub Pages 根路径需要 index.html；内容与主页一致
-(OUT / "index.html").write_text(html, encoding="utf-8")
-print(f"OK outputs/portfolio-home.html + outputs/index.html ({len(html)} chars)")
+PAGES = ROOT / "docs"
+PAGES.mkdir(exist_ok=True)
+(PAGES / "index.html").write_text(html, encoding="utf-8")       # Pages 首页
+(PAGES / "portfolio-home.html").write_text(html, encoding="utf-8")
+print(f"OK outputs + docs (index.html + portfolio-home.html), {len(html)} chars")
